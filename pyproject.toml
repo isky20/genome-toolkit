@@ -1,0 +1,14 @@
+[project]
+name = "genome-toolkit"
+version = "0.1.0"
+description = "A small, typed bioinfo toolkit for va;odated sequences and structured analyses."
+readme = "README.md"
+authors = [
+    { name = "Ishak Yusuf", email = "ishakyusuf18@outlook.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
