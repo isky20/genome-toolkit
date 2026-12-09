@@ -8,7 +8,8 @@ class genomeToolkit:
         inculdes overlapping k-mers
         '''
         k_count =0
-        for pos in range(len(seq)-1):
+        for pos in range(len(seq)- (len(k)-1)):
+            print(seq[pos:pos + len(k)],"=", k)
             if seq[pos:pos + len(k)] == k:
                 k_count += 1
         return k_count
