@@ -14,8 +14,4 @@ kmer = "AA"
 k_len = 3
 
 
-print(f'Sequence: {bio_seq.sequence}')
-print(f'K-mer: {kmer}')
-print(f'Repeats: {count_kmer(bio_seq.sequence, kmer)}')
-print(f'most frewuent k-mer: {find_most_frequent_kmers(bio_seq.sequence,k_len)}')
-print("part4")
+print(bio_seq.model_dump_json(indent=2))
