@@ -1,4 +1,4 @@
-def count_kmer(self, seq, k):
+def count_kmer(seq: str, k: str) -> int:
     '''
     Counts repeating k-mers in a seq, 
     inculdes overlapping k-mers.
@@ -16,7 +16,7 @@ def count_kmer(self, seq, k):
             k_count += 1
     return k_count
 
-def find_most_frequent_kmers(self, seq, k_len):
+def find_most_frequent_kmers(seq: str, k_len: int) -> list[str]:
     
     '''
     find the most frequent k-mers of given length in a DNA string
