@@ -1,7 +1,7 @@
 """Seq loaders and neutral records"""
 
-from . import text
+from . import fasta, text
 from .records import SequenceRecord
 
 
-__all__ = ["SequenceRecord","text"]
+__all__ = ["SequenceRecord","text", "fasta"]

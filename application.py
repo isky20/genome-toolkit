@@ -3,29 +3,31 @@ from genome_toolkit.algorithms import (
     find_most_frequent_kmers,
 )
 from genome_toolkit.sequence import DNA
-from genome_toolkit.load import text
+from genome_toolkit.load import text, fasta
+
 
 from pathlib import Path
 
 SAMPLES_DIR = Path(__file__).resolve().parent / "samples"
 
+fasta_record = fasta.get_headers(SAMPLES_DIR/ "sample.fasta")
 
-record = text.get_sequence(SAMPLES_DIR/ "sample.txt")
-
-print(record.identifier)
-print(record.sequence)
-print(record.description)
+for header in fasta_record:
+    print(header)
 
 '''
-bio_seq = DNA(
-    identifier="seq1",
-    description="Test DNA sequence",   # optional
-    sequence="AATTTTAAAAcC",
-)
+record = text.get_sequence(SAMPLES_DIR/ "sample.txt")
 
+
+dna = DNA.model_validate( record, from_attributes=True)
+
+seq = dna.sequence
 kmer = "AA"
-k_len = 3
+k_len =3
 
 
-print(bio_seq.model_dump_json(indent=2))
+print(f"sequence: {seq}")
+print(f"k-mer: {kmer}")
+print(f"repeats found: {count_kmer(seq, kmer)}")
+print(f"most freq k-mer: {find_most_frequent_kmers(seq, k_len)}")
 '''

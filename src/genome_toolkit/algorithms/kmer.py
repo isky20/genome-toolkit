@@ -17,35 +17,32 @@ def count_kmer(seq: str, k: str) -> int:
     return k_count
 
 def find_most_frequent_kmers(seq: str, k_len: int) -> list[str]:
-    
     '''
-    find the most frequent k-mers of given length in a DNA string
+    Find the most frequent k-mers of a given length in a DNA string.
 
     Parameters:
-        seq(str) : the DNA sequence to serach in.
-        k_len(int) : the length of the k-mers to search for.
+        seq (str): the DNA sequence to search in.
+        k_len (int): the length of the k-mers to search for.
 
     Returns:
-        list: the list of the most frewuent k-mer in the DNA string.
+        list: the most frequent k-mers in the DNA string.
     '''
-    # dic to store k-mer frequencies
+    # 1. dict to store k-mer frequencies
     kmer_freq = {}
 
-    # 2. Scan the DNA string for k-mers of length k,
-    # and count how often each one occurs.
-
+    # 2. Scan the DNA string for k-mers of length k_len
+    #    and count how often each one occurs.
     for i in range(len(seq)- k_len +1):
-        kmer = seq[i:i+k_len]
-        if kmer in kmer_freq:
-            kmer_freq[kmer] += 1
-        else:
-            kmer_freq[kmer] =1
-        
-        # 3. highest value in the dic
+            kmer = seq[i:i+k_len]
+            if kmer in kmer_freq:
+                kmer_freq[kmer] += 1
+            else:
+                kmer_freq[kmer] =1
 
-        highest_freq = max(kmer_freq.values())
+            # 3. highest value in the dic
+            highest_freq = max(kmer_freq.values())      # <- inside the loop
 
-        return [
-            kmer for kmer, freq in  kmer_freq.items()
-            if freq == highest_freq   
-        ]
+    return [                                    # <- inside the loop
+        kmer for kmer, freq in  kmer_freq.items()
+        if freq == highest_freq
+    ]
