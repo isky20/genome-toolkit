@@ -136,11 +136,55 @@ def get_sequence(
                     if selected_identifier is not None:
                         break
                 
-                seen_header = True
+                    seen_header = True
 
-                current_identifier, current_description = _parse_header(line)
+                    current_identifier, current_description = _parse_header(line)
 
-                
+                    matches = (
+                        current_identifier == identifier
+                        or current_index == index
+                    )
+
+                    if matches:
+                        selected_identifier = current_identifier
+                        selected_description = current_description
+
+                    current_index +=1
+
+                    continue
+                if not seen_header:
+                    raise ValueError(
+                        f"'{path}' does not begin with a Fa header"
+                    )
+            
+                if selected_identifier is not None:
+                    sequence_parts.append(
+                        "".join(line.split())
+                    )
+
+    if selected_identifier is None:
+        target = (
+            identifier
+            if identifier is not None
+            else f"index {index}"
+        )
 
 
+        raise ValueError(
+            f"No seq found matching '{target}' in '{path}'."
+        )
 
+    sequence = "".join(sequence_parts)
+
+    if not sequence:
+        raise ValueError(
+            f"seq '{selected_identifier}' in '{path}'"
+            "does not contain sequence data"
+        )
+
+    
+    return SequenceRecord(
+        identifier =  selected_identifier,
+        description = selected_description,
+        sequence = sequence,
+    )

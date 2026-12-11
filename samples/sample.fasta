@@ -20,3 +20,9 @@ AGCTTCCGGTTAAGCTTCCGG
 >original_example Original Genome Toolkit test sequence
 AATTTT
 AAAAC
+
+>GAMMA_OPERON_test_1 a short sequence from the gamma operon region
+GATTACAGATTACA
+GATTACAGATTACA
+GATTACAGATTACA
+GATTACAGATTACA
